@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, main ]
+  pull_request:
+    branches: [ master, main ]
+
+jobs:
+  build-and-render:
+    name: Build & Headless Render Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libsfml-dev libomp-dev
+
+      - name: Configure CMake
+        run: cmake -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build with CMake
+        run: cmake --build build -- -j$(nproc)
+
+      - name: Verify Headless Render (CMake binary)
+        run: |
+          ./build/RayTracing --headless --output build_render.png
+          test -s build_render.png
+          file build_render.png
+
+      - name: Build with Make
+        run: |
+          make clean
+          make -j$(nproc)
+
+      - name: Verify Headless Render (Makefile binary)
+        run: |
+          ./RayTracing --headless --output make_render.png
+          test -s make_render.png
+          file make_render.png
+
+      - name: Upload Test Render Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: headless-render
+          path: make_render.png
+          if-no-files-found: error

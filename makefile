@@ -1,31 +1,30 @@
-CC       := g++
-CXXFLAGS := -Wall -Werror -O2 -std=c++17 -fopenmp
+CXX      := g++
+CXXFLAGS := -Wall -Wextra -O3 -std=c++17 -fopenmp
+LDFLAGS  := -lsfml-graphics -lsfml-window -lsfml-system -fopenmp
 
-LDLIB     = -LC:\SFML-2.5.1\lib
-LDINCLUDE = -IC:\SFML-2.5.1\include
-LDFLAGS   = -lmingw32 -lsfml-graphics -lsfml-window -lsfml-system -lsfml-main -mwindows
+SRCDIR  := ./src/
+BINDIR  := ./build/
 
-SRCDIRS = ./src/
-BINDIR  = ./build/
+SOURCES := $(wildcard $(SRCDIR)*.cpp)
+OBJECTS := $(patsubst $(SRCDIR)%.cpp,$(BINDIR)%.o,$(SOURCES))
 
-SOURCES = $(wildcard $(SRCDIRS)*.cpp)
-OBJECTS = $(addprefix $(BINDIR),$(notdir $(SOURCES:.cpp=.o)))
+EXECUTABLE := RayTracing
 
-EXECUTABLE = RayTracing.exe
+all: mkdirs $(EXECUTABLE)
 
-execute: $(EXECUTABLE)
-	./$(EXECUTABLE)
+$(EXECUTABLE): $(OBJECTS)
+	$(CXX) $(OBJECTS) $(CXXFLAGS) $(LDFLAGS) -o $@
 
-$(EXECUTABLE): $(OBJECTS) 
-	$(CC) $(LDLIB) $(OBJECTS) $(CXXFLAGS) $(LDFLAGS) -o $@
-
-$(BINDIR)%.o: $(SRCDIRS)%.cpp
-	$(CC) $(LDINCLUDE) -c $(CXXFLAGS) $< -o $@
-
-.PHONY: clean, mkdirs
+$(BINDIR)%.o: $(SRCDIR)%.cpp | mkdirs
+	$(CXX) -c $(CXXFLAGS) $< -o $@
 
 mkdirs:
-	mkdir $(BINDIR) $(SRCDIRS)
+	@mkdir -p $(BINDIR)
 
-clean: 
-	del $(BINDIR)*.o
+clean:
+	rm -rf $(BINDIR) $(EXECUTABLE)
+
+run: $(EXECUTABLE)
+	./$(EXECUTABLE)
+
+.PHONY: all clean mkdirs run

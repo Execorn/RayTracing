@@ -3,6 +3,10 @@
 #include "SFML/Graphics.hpp"
 #include "TVector_.h"
 
+#if SFML_VERSION_MAJOR >= 3
+#include <optional>
+#endif
+
 // ----------------------------------------------------------------
 
 class TEvent_ {
@@ -20,7 +24,11 @@ public:
     Type event_type = Type::defaultEvent;
 
 private:
+#if SFML_VERSION_MAJOR >= 3
+    std::optional<sf::Event> myevent_;
+#else
     sf::Event myevent_ = {};
+#endif
 };
 
 // ----------------------------------------------------------------

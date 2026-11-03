@@ -1,2 +1,20 @@
-build
-.vscode
+# Build artifacts and binaries
+build/
+bin/
+RayTracing
+RayTracing.exe
+*.o
+*.a
+*.so
+
+# Output renders (preserve tracked assets)
+*.ppm
+*.png
+!assets/*.png
+
+# IDE and tooling
+.vscode/
+.idea/
+compile_commands.json
+CMakeUserPresets.json
+.cache/

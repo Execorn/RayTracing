@@ -23,25 +23,22 @@ TPlane_::TPlane_(Vector3f_& origin, Vector3f_& vector_1, Vector3f_& vector_2, TM
 }
 
 float TPlane_::intersection(const Vector3f_ &origin, const Vector3f_ &direction, TSceneIntersection_* its) const {
-    Vector3f_ n(this->a_, this->b_, this->c_);
+    Vector3f_ n((float)this->a_, (float)this->b_, (float)this->c_);
 
     float denom = n * direction;
     
-    if (abs(denom) <= 1e-4f) {
+    if (std::abs(denom) <= 1e-4f) {
         its->isHit = false;
         return 0.f;
     }
     
-    float t = -(n * origin + this->d_) / (n * direction);
+    float t = -(n * origin + (float)this->d_) / denom;
 
-    if (t <= 1e-4) {
+    if (t <= 1e-4f) {
         its->isHit = false;
         return 0.f;
     } 
 
-    Vector3f_ final_vector = direction * t;
-
     its->isHit = true;
-
-    return final_vector.len();
+    return t;
 }

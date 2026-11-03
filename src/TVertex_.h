@@ -18,7 +18,11 @@ public:
     TColor_ color;
 
     sf::Vertex TtoVtx_SFML() {
-        sf::Vertex required({(float) this->coordinates.x_, (float) this->coordinates.y_}, color.TtoColor_SFML());
+#if SFML_VERSION_MAJOR >= 3
+        sf::Vertex required{sf::Vector2f((float) this->coordinates.x_, (float) this->coordinates.y_), color.TtoColor_SFML()};
+#else
+        sf::Vertex required(sf::Vector2f((float) this->coordinates.x_, (float) this->coordinates.y_), color.TtoColor_SFML());
+#endif
         return required;
     }
 };

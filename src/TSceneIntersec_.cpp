@@ -10,8 +10,8 @@ Vector3f_ TSceneIntersection_::refract_ray(const Vector3f_ &R_i, const Vector3f_
     float final_coeff = coeff_i / coeff_t;
     float k = 1 - final_coeff * final_coeff * (1 - cos_i * cos_i); // ? coefficient of refraction
 
-    // ? k < 0 -> total reflection, but still reflect it
+    // ? k < 0 -> total internal reflection: reflect ray
     return k < 0 ?  
-            Vector3f_{1, 0, 0} : 
+            this->reflect_ray(R_i, N) : 
             R_i * final_coeff + N * (final_coeff * cos_i - std::sqrt(k)); 
 }

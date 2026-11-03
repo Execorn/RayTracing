@@ -50,7 +50,8 @@ public:
 		x_(x), y_(y) {}
 
 	template <class U>
-	Vector_<2, Type> (const Vector_<2, U> &v);
+	Vector_(const Vector_<2, U>& v):
+		x_(static_cast<Type>(v.x_)), y_(static_cast<Type>(v.y_)) {}
 
 	const Type& operator[] (const size_t idx) const {
 		assert(idx < 2);
@@ -144,7 +145,7 @@ class Vector_<4, Type> {
 
 public:
 	Vector_():
-		x_(Type()), y_(Type(), z_(Type()), w_(Type())) {}
+		x_(Type()), y_(Type()), z_(Type()), w_(Type()) {}
 	Vector_(Type x, Type y, Type z, Type w):
 		x_(x), y_(y), z_(z), w_(w) {}
 

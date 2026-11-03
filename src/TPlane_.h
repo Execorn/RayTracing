@@ -18,7 +18,7 @@ public:
         a_(0), b_(0), c_(0), d_(0), isInfinite_(true), material_(DEFAULT_MATERIAL) {};
 
     TPlane_(double a, double b, double c, double d, bool isInfinite, TMaterial_ material = DEFAULT_MATERIAL):
-        a_(a), b_(b), c_(c), d_(d), isInfinite_(isInfinite), material_(DEFAULT_MATERIAL) {};        
+        a_(a), b_(b), c_(c), d_(d), isInfinite_(isInfinite), material_(material) {};        
 
     TPlane_(Vector3f_& origin, Vector3f_& normal_vector, TMaterial_ material = DEFAULT_MATERIAL);
 

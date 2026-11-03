@@ -32,7 +32,7 @@ class TLine_ {
 	TPoint_ a_, b_;
 
 	public:
-	TLine_(TPoint_ a, TPoint_ b, int t = 0):
+	TLine_(TPoint_ a, TPoint_ b, int /* t */ = 0):
 	a_(a), b_(b) {};
 
 	void set_first(TPoint_ new_a) {
